@@ -9,7 +9,43 @@ import sys
 from html import escape
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from svg import bar_chart, line_chart  # noqa: E402,F401
+import svg as _svg  # noqa: E402
+
+
+def _fmt(v):
+    if v is None:
+        return "–"
+    if isinstance(v, float):
+        return "{:,}".format(int(v)) if v == int(v) else "{:,.1f}".format(v)
+    if isinstance(v, int):
+        return "{:,}".format(v)
+    return str(v)
+
+
+def _data_table(title, unit, headers, rows):
+    """차트 아래에 붙는 데이터 표: 자바스크립트·SVG를 읽지 못하는 검색봇과 스크린리더도 숫자를 읽을 수 있게"""
+    h = "".join("<th>%s</th>" % escape(x) for x in headers)
+    b = "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % escape(_fmt(c)) for c in r) for r in rows)
+    cap = escape("%s（單位：%s）" % (title, unit) if unit else title)
+    return ('<details class="chart-data"><summary>查看圖表數據｜%s</summary><div class="tbl"><table>'
+            '<caption class="small muted">%s</caption><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div></details>'
+            % (escape(title or "圖表"), cap, h, b))
+
+
+def line_chart(labels, series, title="", unit="", source="", **kw):
+    out = _svg.line_chart(labels, series, title=title, unit=unit, source=source, **kw)
+    if not out:
+        return out
+    names = list(series.keys())
+    rows = [[lab] + [series[n][i] if i < len(series[n]) else None for n in names] for i, lab in enumerate(labels)]
+    return out + _data_table(title, unit, ["日期／項目"] + names, rows)
+
+
+def bar_chart(labels, values, title="", unit="", source="", **kw):
+    out = _svg.bar_chart(labels, values, title=title, unit=unit, source=source, **kw)
+    if not out:
+        return out
+    return out + _data_table(title, unit, ["日期／項目", "數值"], [[a, b] for a, b in zip(labels, values)])
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 

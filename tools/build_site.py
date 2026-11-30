@@ -135,6 +135,22 @@ def build_learn_sections():
 
 
 # ─────────────────────────────────────────────
+def recent_table(hist, n=10):
+    """최근 n거래일 기록을 HTML 표로(검색봇이 SVG 차트 없이도 숫자를 읽을 수 있게)"""
+    rows = []
+    for h in list(reversed(hist))[:n]:
+        sc = h.get("tw")
+        zn = svg.zone_of(sc)[0] if sc is not None else "–"
+        us = h.get("us")
+        tx = h.get("taiex")
+        rows.append("<tr><td>%s</td><td><b>%s</b></td><td>%s</td><td>%s</td><td>%s</td></tr>" % (
+            h["date"].replace("-", "/"), sc if sc is not None else "–", zn,
+            "{:,.2f}".format(tx) if tx else "–", us if us is not None else "–"))
+    return ('<h3 class="sub-h">近 %d 個交易日紀錄</h3><div class="tbl"><table><thead><tr><th>日期</th><th>台股恐懼貪婪指數</th>'
+            '<th>區間</th><th>加權指數收盤</th><th>美股 CNN 指數</th></tr></thead><tbody>%s</tbody></table></div>'
+            % (n, "".join(rows)))
+
+
 def build_index(d, daily, insights):
     d = d or {}
     tw = d.get("tw")
@@ -222,7 +238,8 @@ def build_index(d, daily, insights):
     chart = ""
     if d.get("history"):
         chart = ('<section>%s<div class="card">%s<div class="legend"><span><i></i>台股恐懼貪婪指數</span>'
-                 '<span><i class="us"></i>美股（CNN）</span></div></div></section>' % (head("6 MONTHS", "近六個月走勢"), svg.history_chart(d["history"])))
+                 '<span><i class="us"></i>美股（CNN）</span></div>%s</div></section>'
+                 % (head("6 MONTHS", "近六個月走勢"), svg.history_chart(d["history"]), recent_table(d["history"])))
 
     ins = list(reversed(insights))[:3]
     ins_sec = ('<section>%s%s</section>' % (head("RADAR INSIGHTS", "雷達洞察｜恐貪雷達獨家分析", "/insights/", "全部洞察"),

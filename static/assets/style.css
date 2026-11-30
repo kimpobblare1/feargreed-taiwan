@@ -212,3 +212,8 @@ details.faq summary{cursor:pointer;font-weight:700}
 .caution b{color:#8A5A00}.caution p{margin:4px 0 0;color:#5B4A22}
 @media(max-width:980px){.zone-grid,.caution-grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){.learn-what{grid-template-columns:1fr}.zone-grid,.caution-grid,.steps{grid-template-columns:1fr}}
+
+details.chart-data{margin:-4px 0 18px;font-size:.88rem}
+details.chart-data summary{cursor:pointer;color:var(--navy);font-weight:700;padding:4px 0}
+details.chart-data .tbl{margin-top:8px}
+.sub-h{font-size:1rem;margin:18px 0 8px}
