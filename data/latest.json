@@ -90,8 +90,8 @@
     "key": "fx",
     "name": "新台幣匯率",
     "weight": 0.1,
-    "value": 38,
-    "raw": 1.01,
+    "value": 39,
+    "raw": 0.88,
     "unit": "%",
     "desc": "美元兌新台幣的20日變化。新台幣走弱（資金外流）代表恐懼。",
     "low": -2.29,
@@ -109,7 +109,7 @@
   }
  },
  "us": {
-  "score": 34,
+  "score": 35,
   "previous_close": 29,
   "previous_1_week": 11,
   "previous_1_month": 26,
@@ -1967,12 +1967,12 @@
     "margin": 3,
     "foreign": 11,
     "pcr": 12,
-    "fx": 39
+    "fx": 42
    },
-   "us": 34
+   "us": 35
   }
  ],
- "hash": "1c69c48d032c39c1",
- "updated_at": "2026-12-02T01:20:31+08:00",
- "updated_at_tw": "2026/12/02 01:20"
+ "hash": "fe65e76a0819dbe5",
+ "updated_at": "2026-12-02T12:59:49+08:00",
+ "updated_at_tw": "2026/12/02 12:59"
 }
