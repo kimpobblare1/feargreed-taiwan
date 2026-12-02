@@ -9,8 +9,12 @@ from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import config as C  # noqa: E402
 
-ASSET_VER = "5"
-NAV = [("/", "今日指數"), ("/blog/", "每日日報"), ("/insights/", "雷達洞察"), ("/methodology", "計算方法"), ("/guide", "新手指南"), ("/about", "關於我們")]
+ASSET_VER = "6"
+NAV = [("/", "今日指數"), ("/blog/", "每日日報"), ("/insights/", "雷達洞察"), ("/learn/", "台股解析"), ("/methodology", "計算方法"), ("/guide", "新手指南"), ("/about", "關於我們")]
+# 台股解析 글이 아직 없으면 메뉴에서 숨겨요 (빈 페이지는 심사에 불리)
+import glob as _glob, os as _os  # noqa: E402,E401
+if not _glob.glob(_os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "content", "learn", "learn_*.py")):
+    NAV = [n for n in NAV if n[0] != "/learn/"]
 
 
 def url(path):

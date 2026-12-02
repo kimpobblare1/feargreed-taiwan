@@ -42,7 +42,7 @@ def make_og(rel, score, as_of, others):
 
 OUT = os.path.join(ROOT, "public")
 DATA = os.path.join(ROOT, "data", "latest.json")
-MIN_CHARS = {"daily": 1200, "insight": 2500}   # 공백 제외 최소 글자 수
+MIN_CHARS = {"daily": 1200, "insight": 2500, "learn": 2500}   # 공백 제외 최소 글자 수
 
 
 def write(rel, html):
@@ -151,7 +151,7 @@ def recent_table(hist, n=10):
             % (n, "".join(rows)))
 
 
-def build_index(d, daily, insights):
+def build_index(d, daily, insights, learns=()):
     d = d or {}
     tw = d.get("tw")
     if tw:
@@ -250,6 +250,10 @@ def build_index(d, daily, insights):
         blog = '<section>%s<div class="posts">%s</div></section>' % (
             head("DAILY REPORT", "每日指數日報", "/blog/", "全部日報"), "".join(post_card(p) for p in list(reversed(daily))[:3]))
 
+    lsec = ""
+    if learns:
+        lsec = '<section>%s<div class="posts">%s</div></section>' % (
+            head("EXPLAINED", "台股解析｜官方資料整理", "/learn/", "全部解析"), "".join(post_card(p) for p in list(reversed(learns))[:3]))
     learn = build_learn_sections()
     faq_items = FAQ_ITEMS
     faq = '<section>%s%s</section>' % (head("FAQ", "常見問題（FAQ）"), "".join(
@@ -257,7 +261,7 @@ def build_index(d, daily, insights):
         for i, (q, a) in enumerate(faq_items)))
 
     body = (hero + markets + L.ad_slot() + radar_sec + chart + learn["what"] + learn["zones"] + ins_sec + L.ad_slot()
-            + blog + learn["howto"] + learn["caution"] + faq)
+            + blog + lsec + learn["howto"] + learn["caution"] + faq)
     jsonld = [
         {"@context": "https://schema.org", "@type": "WebSite", "name": C.SITE_NAME, "alternateName": [C.SITE_SUBTITLE, C.SITE_NAME_EN, "Fear & Greed Taiwan", "feargreedtaiwan.com"],
          "url": C.SITE_URL + "/", "inLanguage": "zh-TW"},
@@ -281,8 +285,8 @@ def post_card(p):
     if p.TW_SCORE is not None:
         zn, zc = svg.zone_of(p.TW_SCORE)
         sc = '<span class="sc" style="color:%s">台股 %d・%s</span>' % (zc, p.TW_SCORE, zn)
-    cls = "post-card insight" if p.KIND == "insight" else "post-card"
-    cat = '<span class="chip ins">雷達洞察</span>' if p.KIND == "insight" else ""
+    cls = "post-card insight" if p.KIND in ("insight", "learn") else "post-card"
+    cat = {"insight": '<span class="chip ins">雷達洞察</span>', "learn": '<span class="chip ins">台股解析</span>'}.get(p.KIND, "")
     return ('<a class="%s" href="%s"><div class="meta"><span>%s</span>%s</div><h3>%s</h3><p>%s</p><div style="margin-top:10px">%s%s</div></a>'
             % (cls, p.PATH, P.date_label(p.DATE_ISO), sc, escape(p.TITLE), escape(ex), cat, tags))
 
@@ -292,6 +296,15 @@ def score_b(v):
         return "<b>–</b>"
     zn, zc = svg.zone_of(v)
     return '<b style="color:%s">%d</b> <span class="small" style="color:%s;font-weight:700">%s</span>' % (zc, v, zc, zn)
+
+
+def sources_box(sources, updated):
+    """台股解析 글 끝에 붙는 '공식 자료 출처' 상자: (기관, 자료명, URL)"""
+    li = "".join('<li>%s｜<a href="%s" rel="nofollow noopener" target="_blank">%s</a></li>' % (escape(a), escape(u), escape(b))
+                 for a, b, u in sources)
+    return ('<div class="callout src-box"><b>官方資料來源</b>（最後確認：%s）<ul>%s</ul>'
+            '<p class="small muted">本文由恐貪雷達依官方公開資料整理與解讀，規定如有修訂，以主管機關最新公告為準。</p></div>'
+            % (updated.replace("-", "/"), li))
 
 
 def build_post(p, prev, nxt):
@@ -305,6 +318,10 @@ def build_post(p, prev, nxt):
     need = MIN_CHARS[p.KIND]
     if n < need and not getattr(p, "ALLOW_SHORT", False):
         raise SystemExit("【글이 너무 짧아요】%s : %d자 (최소 %d자, 공백 제외)" % (p.FILE, n, need))
+    if p.KIND == "learn":
+        if "<table" not in body_html:
+            raise SystemExit("【표 없음】%s : 台股解析 글에는 표(table)가 꼭 1개 이상 필요해요" % p.FILE)
+        body_html += sources_box(p.SOURCES, getattr(p, "UPDATED_ISO", p.PUBLISHED_ISO)[:10])
     if p.KIND == "insight":
         if "<svg" not in body_html:
             raise SystemExit("【그래프 없음】%s : 雷達洞察 글에는 그래프(line_chart/bar_chart)가 꼭 1개 이상 필요해요" % p.FILE)
@@ -317,6 +334,8 @@ def build_post(p, prev, nxt):
     board = '<div class="scoreboard">%s</div>' % "".join(cells) if cells else ""
     if p.KIND == "insight":
         sec_path, sec_name = "/insights/", "雷達洞察"
+    elif p.KIND == "learn":
+        sec_path, sec_name = "/learn/", "台股解析"
     elif p.CATEGORY != "每日指數日報":           # 가이드 글은 新手指南 아래로
         sec_path, sec_name = "/guide", "新手指南"
     else:
@@ -377,6 +396,8 @@ def build_feeds(all_posts):
             ("/methodology", C.LAUNCH_DATE, "monthly", "0.6"), ("/guide", C.LAUNCH_DATE, "monthly", "0.6"),
             ("/about", C.LAUNCH_DATE, "yearly", "0.3"), ("/privacy", C.LAUNCH_DATE, "yearly", "0.2"),
             ("/terms", C.LAUNCH_DATE, "yearly", "0.2"), ("/contact", C.LAUNCH_DATE, "yearly", "0.2")]
+    if any(p.KIND == "learn" for p in all_posts):
+        urls.append(("/learn/", today, "weekly", "0.8"))
     for p in all_posts:
         urls.append((p.PATH, getattr(p, "UPDATED_ISO", p.PUBLISHED_ISO)[:10], "monthly", "0.7"))
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -410,11 +431,11 @@ def main():
             d = json.load(f)
         os.makedirs(os.path.join(OUT, "data"), exist_ok=True)
         shutil.copy(DATA, os.path.join(OUT, "data", "latest.json"))
-    all_daily, insights = P.load("daily"), P.load("insight")
+    all_daily, insights, learns = P.load("daily"), P.load("insight"), P.load("learn")
     # 每日日報 목록에는 시황 글만, 가이드 글(CATEGORY가 다른 글)은 新手指南 페이지의 延伸閱讀로
     daily = [p for p in all_daily if p.CATEGORY == "每日指數日報"]
     guides = [p for p in all_daily if p.CATEGORY != "每日指數日報"]
-    write("index.html", build_index(d, daily, insights))
+    write("index.html", build_index(d, daily, insights, learns))
     for path, title, desc, fn in [
         ("methodology", "台股恐懼貪婪指數計算方法", "恐貪雷達台股恐懼貪婪指數的七項指標、權重、資料來源與計算方式完整公開。", pages.methodology),
         ("guide", "恐懼貪婪指數是什麼？新手指南", "恐懼貪婪指數是什麼？台股版與 CNN 美股版、恐慌指數有何不同？一次看懂分數區間與正確使用方式。", pages.guide),
@@ -432,15 +453,18 @@ def main():
             raise SystemExit("【간체자】%s: %s" % (path, "".join(simp)))
         write(path + ".html", L.page("/" + path, title, desc, html, active="/" + path))
     write("404.html", L.page("/404", "找不到頁面", "找不到頁面", pages.not_found(), noindex=True))
-    for group in (daily, guides, insights):
+    for group in (daily, guides, insights, learns):
         for i, p in enumerate(group):
             build_post(p, group[i - 1] if i > 0 else None, group[i + 1] if i + 1 < len(group) else None)
     build_list("/blog/", "DAILY REPORT", "每日指數日報", "每個交易日用恐懼貪婪指數解讀台股、美股與亞洲市場的情緒變化。", daily,
                "台股恐懼貪婪指數每日日報", "恐貪雷達每日日報：台股恐懼貪婪指數、加權指數、外資、融資與美股情緒的每日變化。", "日報準備中。")
     build_list("/insights/", "RADAR INSIGHTS", "雷達洞察", "恐貪雷達獨家市場分析：用數據、圖表與表格，深入解讀台股與總體經濟。", insights,
                "雷達洞察｜台股與經濟獨家分析", "恐貪雷達獨家分析：以恐懼貪婪指數、外資、融資等數據與圖表，深入解讀台股與總體經濟。", "獨家市場分析即將推出。")
-    build_feeds(all_daily + insights)
-    print("✅ 빌드 완료: 일일 글 %d개, 인사이트 %d개, 대만 점수 %s" % (len(daily), len(insights), (d or {}).get("tw", {}).get("score", "없음")))
+    if learns:
+        build_list("/learn/", "TAIWAN MARKET EXPLAINED", "台股解析", "以證交所、期交所、公開資訊觀測站與央行等官方資料為基礎，把台股制度、公告與數據講清楚。", learns,
+                   "台股解析｜官方資料整理的台股制度與數據教室", "恐貪雷達台股解析：依官方公開資料整理融資、期貨、除權息、公告與市場制度，附表格與實例。", "解析文章準備中。")
+    build_feeds(all_daily + insights + learns)
+    print("✅ 빌드 완료: 일일 글 %d개, 인사이트 %d개, 台股解析 %d개, 대만 점수 %s" % (len(daily), len(insights), len(learns), (d or {}).get("tw", {}).get("score", "없음")))
 
 
 if __name__ == "__main__":
