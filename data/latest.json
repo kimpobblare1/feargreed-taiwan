@@ -78,7 +78,7 @@
     "name": "新台幣匯率",
     "weight": 0.1,
     "value": 50,
-    "raw": 0.19,
+    "raw": 0.18,
     "unit": "%",
     "desc": "美元兌新台幣的20日變化。新台幣走弱（資金外流）代表恐懼。",
     "low": -2.29,
@@ -99,24 +99,24 @@
  },
  "us": {
   "score": 31,
-  "previous_close": 32,
-  "previous_1_week": 32,
-  "previous_1_month": 24,
-  "as_of": "2026-12-08",
+  "previous_close": 31,
+  "previous_1_week": 43,
+  "previous_1_month": 32,
+  "as_of": "2026-12-09",
   "url": "https://edition.cnn.com/markets/fear-and-greed",
   "stale": false,
   "label": "恐懼"
  },
  "jp": {
-  "score": 29,
-  "previous_close": 28,
+  "score": 32,
+  "previous_close": 30,
   "as_of": "2026-12-09",
   "url": "https://feargreedjapan.com",
   "stale": false,
   "label": "恐懼"
  },
  "kr": {
-  "score": 44,
+  "score": 43,
   "previous_close": 68,
   "as_of": "2026-12-09",
   "url": "https://feargreed.co.kr",
@@ -1962,7 +1962,7 @@
    "us": 31
   }
  ],
- "hash": "b63f67c33f8b5ead",
- "updated_at": "2026-12-09T15:03:08+08:00",
- "updated_at_tw": "2026/12/09 15:03"
+ "hash": "3e19d68a990873cb",
+ "updated_at": "2026-12-09T20:41:25+08:00",
+ "updated_at_tw": "2026/12/09 20:41"
 }
