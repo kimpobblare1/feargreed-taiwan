@@ -1,7 +1,7 @@
 {
  "success": true,
  "tw": {
-  "score": 28,
+  "score": 27,
   "label": "恐懼",
   "previous_close": 29,
   "previous_1_week": 17,
@@ -48,6 +48,19 @@
     "n": 252
    },
    {
+    "key": "margin",
+    "name": "融資餘額",
+    "weight": 0.15,
+    "value": 6,
+    "raw": -20.69,
+    "unit": "%",
+    "desc": "上市融資餘額的20日變化率。散戶加碼槓桿代表貪婪。",
+    "low": -32.46,
+    "high": 23.35,
+    "median": 7.46,
+    "n": 252
+   },
+   {
     "key": "foreign",
     "name": "外資動向",
     "weight": 0.15,
@@ -77,8 +90,8 @@
     "key": "fx",
     "name": "新台幣匯率",
     "weight": 0.1,
-    "value": 50,
-    "raw": 0.18,
+    "value": 51,
+    "raw": 0.13,
     "unit": "%",
     "desc": "美元兌新台幣的20日變化。新台幣走弱（資金外流）代表恐懼。",
     "low": -2.29,
@@ -87,9 +100,7 @@
     "n": 252
    }
   ],
-  "missing": [
-   "融資餘額"
-  ],
+  "missing": [],
   "stale": false,
   "taiex": {
    "close": 38633.29,
@@ -116,7 +127,7 @@
   "label": "恐懼"
  },
  "kr": {
-  "score": 43,
+  "score": 44,
   "previous_close": 68,
   "as_of": "2026-12-09",
   "url": "https://feargreed.co.kr",
@@ -1949,20 +1960,21 @@
   },
   {
    "date": "2026-12-09",
-   "tw": 28,
+   "tw": 27,
    "taiex": 38633.29,
    "parts": {
     "momentum": 2,
     "volatility": 5,
     "breadth": 87,
+    "margin": 6,
     "foreign": 28,
     "pcr": 21,
-    "fx": 62
+    "fx": 64
    },
    "us": 31
   }
  ],
- "hash": "3e19d68a990873cb",
- "updated_at": "2026-12-09T20:41:25+08:00",
- "updated_at_tw": "2026/12/09 20:41"
+ "hash": "12d31cc600842a3e",
+ "updated_at": "2026-12-10T06:46:05+08:00",
+ "updated_at_tw": "2026/12/10 06:46"
 }
