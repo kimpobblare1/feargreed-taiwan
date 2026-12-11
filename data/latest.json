@@ -1,7 +1,7 @@
 {
  "success": true,
  "tw": {
-  "score": 25,
+  "score": 26,
   "label": "恐懼",
   "previous_close": 26,
   "previous_1_week": 28,
@@ -48,6 +48,19 @@
     "n": 252
    },
    {
+    "key": "foreign",
+    "name": "外資動向",
+    "weight": 0.15,
+    "value": 27,
+    "raw": -5995.21,
+    "unit": "億元",
+    "desc": "外資近20個交易日累計買賣超。持續買超代表貪婪。",
+    "low": -16855.03,
+    "high": 4084.48,
+    "median": -1492.98,
+    "n": 252
+   },
+   {
     "key": "pcr",
     "name": "選擇權多空比",
     "weight": 0.1,
@@ -65,7 +78,7 @@
     "name": "新台幣匯率",
     "weight": 0.1,
     "value": 58,
-    "raw": 0.33,
+    "raw": 0.32,
     "unit": "%",
     "desc": "美元兌新台幣的20日變化。新台幣走弱（資金外流）代表恐懼。",
     "low": -2.29,
@@ -75,8 +88,7 @@
    }
   ],
   "missing": [
-   "融資餘額",
-   "外資動向"
+   "融資餘額"
   ],
   "stale": false,
   "taiex": {
@@ -87,24 +99,24 @@
  },
  "us": {
   "score": 24,
-  "previous_close": 29,
-  "previous_1_week": 42,
-  "previous_1_month": 37,
-  "as_of": "2026-12-10",
+  "previous_close": 24,
+  "previous_1_week": 34,
+  "previous_1_month": 36,
+  "as_of": "2026-12-11",
   "url": "https://edition.cnn.com/markets/fear-and-greed",
   "stale": false,
   "label": "極度恐懼"
  },
  "jp": {
-  "score": 30,
-  "previous_close": 32,
-  "as_of": "2026-12-10",
+  "score": 24,
+  "previous_close": 29,
+  "as_of": "2026-12-11",
   "url": "https://feargreedjapan.com",
   "stale": false,
-  "label": "恐懼"
+  "label": "極度恐懼"
  },
  "kr": {
-  "score": 17,
+  "score": 18,
   "previous_close": 64,
   "as_of": "2026-12-11",
   "url": "https://feargreed.co.kr",
@@ -1468,8 +1480,7 @@
     "foreign": 2,
     "pcr": 42,
     "fx": 6
-   },
-   "us": 34
+   }
   },
   {
    "date": "2026-10-29",
@@ -1938,19 +1949,20 @@
   },
   {
    "date": "2026-12-11",
-   "tw": 25,
+   "tw": 26,
    "taiex": 36814.39,
    "parts": {
     "momentum": 1,
     "volatility": 4,
     "breadth": 60,
+    "foreign": 26,
     "pcr": 6,
-    "fx": 55
+    "fx": 56
    },
    "us": 24
   }
  ],
- "hash": "e30802431c2ba20b",
- "updated_at": "2026-12-11T14:47:38+08:00",
- "updated_at_tw": "2026/12/11 14:47"
+ "hash": "ebbb755c06f73b90",
+ "updated_at": "2026-12-11T19:44:54+08:00",
+ "updated_at_tw": "2026/12/11 19:44"
 }
