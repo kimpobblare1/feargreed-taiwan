@@ -1,19 +1,19 @@
 {
  "success": true,
  "tw": {
-  "score": 21,
+  "score": 18,
   "label": "極度恐懼",
-  "previous_close": 25,
-  "previous_1_week": 31,
-  "previous_1_month": 5,
-  "as_of": "2026-12-14",
+  "previous_close": 21,
+  "previous_1_week": 29,
+  "previous_1_month": 7,
+  "as_of": "2026-12-15",
   "indicators": [
    {
     "key": "momentum",
     "name": "市場動能",
     "weight": 0.2,
-    "value": 2,
-    "raw": -16.94,
+    "value": 1,
+    "raw": -18.9,
     "unit": "%",
     "desc": "加權指數與125日均線的乖離率。高於均線越多越貪婪。",
     "low": -20.26,
@@ -26,46 +26,33 @@
     "name": "市場波動",
     "weight": 0.15,
     "value": 5,
-    "raw": 58.92,
+    "raw": 59.0,
     "unit": "%",
     "desc": "加權指數近20日的年化波動率。波動越大越恐懼。",
     "low": 12.78,
     "high": 65.99,
-    "median": 27.48,
+    "median": 27.49,
     "n": 252
    },
    {
     "key": "breadth",
     "name": "漲跌家數",
     "weight": 0.15,
-    "value": 57,
-    "raw": -10.83,
+    "value": 31,
+    "raw": -20.37,
     "unit": "%",
     "desc": "上市股票近10日上漲與下跌家數的淨比率。上漲家數越多越貪婪。",
     "low": -38.74,
     "high": 21.34,
-    "median": -4.32,
-    "n": 252
-   },
-   {
-    "key": "margin",
-    "name": "融資餘額",
-    "weight": 0.15,
-    "value": 6,
-    "raw": -19.99,
-    "unit": "%",
-    "desc": "上市融資餘額的20日變化率。散戶加碼槓桿代表貪婪。",
-    "low": -32.46,
-    "high": 23.35,
-    "median": 7.46,
+    "median": -4.45,
     "n": 252
    },
    {
     "key": "foreign",
     "name": "外資動向",
     "weight": 0.15,
-    "value": 28,
-    "raw": -5044.25,
+    "value": 29,
+    "raw": -4753.08,
     "unit": "億元",
     "desc": "外資近20個交易日累計買賣超。持續買超代表貪婪。",
     "low": -16855.03,
@@ -77,13 +64,13 @@
     "key": "pcr",
     "name": "選擇權多空比",
     "weight": 0.1,
-    "value": 9,
-    "raw": 94.03,
+    "value": 12,
+    "raw": 95.09,
     "unit": "%",
     "desc": "台指選擇權賣權/買權成交量比（5日平均）。台股行情強勢時賣權成交量常隨之增加，比值越高越偏多。",
     "low": 71.2,
     "high": 122.81,
-    "median": 103.29,
+    "median": 103.28,
     "n": 238
    },
    {
@@ -91,21 +78,23 @@
     "name": "新台幣匯率",
     "weight": 0.1,
     "value": 52,
-    "raw": 0.51,
+    "raw": 0.4,
     "unit": "%",
     "desc": "美元兌新台幣的20日變化。新台幣走弱（資金外流）代表恐懼。",
     "low": -2.29,
     "high": 4.19,
-    "median": 0.46,
+    "median": 0.43,
     "n": 252
    }
   ],
-  "missing": [],
+  "missing": [
+   "融資餘額"
+  ],
   "stale": false,
   "taiex": {
-   "close": 37028.17,
-   "change": 213.78,
-   "change_pct": 0.58
+   "close": 36102.06,
+   "change": -926.11,
+   "change_pct": -2.5
   }
  },
  "us": {
@@ -127,28 +116,14 @@
   "label": "極度恐懼"
  },
  "kr": {
-  "score": 65,
-  "previous_close": 17,
-  "as_of": "2026-12-14",
+  "score": 40,
+  "previous_close": 65,
+  "as_of": "2026-12-15",
   "url": "https://feargreed.co.kr",
   "stale": false,
-  "label": "貪婪"
+  "label": "恐懼"
  },
  "history": [
-  {
-   "date": "2026-06-05",
-   "tw": 74,
-   "taiex": 45070.94,
-   "parts": {
-    "momentum": 89,
-    "volatility": 27,
-    "breadth": 87,
-    "margin": 91,
-    "foreign": 62,
-    "pcr": 48,
-    "fx": 50
-   }
-  },
   {
    "date": "2026-06-08",
    "tw": 64,
@@ -168,13 +143,13 @@
    "tw": 58,
    "taiex": 44704.44,
    "parts": {
-    "momentum": 77,
+    "momentum": 76,
     "volatility": 17,
     "breadth": 82,
     "margin": 84,
     "foreign": 32,
-    "pcr": 23,
-    "fx": 63
+    "pcr": 22,
+    "fx": 62
    }
   },
   {
@@ -182,7 +157,7 @@
    "tw": 51,
    "taiex": 43225.54,
    "parts": {
-    "momentum": 61,
+    "momentum": 60,
     "volatility": 12,
     "breadth": 77,
     "margin": 75,
@@ -199,15 +174,15 @@
     "momentum": 56,
     "volatility": 13,
     "breadth": 79,
-    "margin": 72,
+    "margin": 73,
     "foreign": 22,
-    "pcr": 35,
-    "fx": 65
+    "pcr": 34,
+    "fx": 64
    }
   },
   {
    "date": "2026-06-12",
-   "tw": 51,
+   "tw": 50,
    "taiex": 44169.04,
    "parts": {
     "momentum": 70,
@@ -215,7 +190,7 @@
     "breadth": 79,
     "margin": 82,
     "foreign": 26,
-    "pcr": 45,
+    "pcr": 44,
     "fx": 64
    }
   },
@@ -224,9 +199,9 @@
    "tw": 56,
    "taiex": 45396.99,
    "parts": {
-    "momentum": 78,
+    "momentum": 77,
     "volatility": 11,
-    "breadth": 78,
+    "breadth": 77,
     "margin": 84,
     "foreign": 38,
     "pcr": 88,
@@ -238,7 +213,7 @@
    "tw": 62,
    "taiex": 45809.19,
    "parts": {
-    "momentum": 82,
+    "momentum": 81,
     "volatility": 14,
     "breadth": 65,
     "margin": 84,
@@ -252,7 +227,7 @@
    "tw": 66,
    "taiex": 45877.39,
    "parts": {
-    "momentum": 81,
+    "momentum": 80,
     "volatility": 16,
     "breadth": 61,
     "margin": 87,
@@ -266,25 +241,25 @@
    "tw": 67,
    "taiex": 46465.2,
    "parts": {
-    "momentum": 87,
+    "momentum": 86,
     "volatility": 19,
     "breadth": 72,
-    "margin": 86,
+    "margin": 85,
     "foreign": 62,
     "pcr": 95,
-    "fx": 56
+    "fx": 55
    }
   },
   {
    "date": "2026-06-22",
-   "tw": 69,
+   "tw": 68,
    "taiex": 47741.51,
    "parts": {
     "momentum": 96,
     "volatility": 18,
     "breadth": 85,
-    "margin": 85,
-    "foreign": 61,
+    "margin": 84,
+    "foreign": 60,
     "pcr": 100,
     "fx": 48
    }
@@ -298,23 +273,23 @@
     "volatility": 20,
     "breadth": 90,
     "margin": 78,
-    "foreign": 36,
+    "foreign": 37,
     "pcr": 83,
-    "fx": 37
+    "fx": 36
    }
   },
   {
    "date": "2026-06-24",
-   "tw": 62,
+   "tw": 61,
    "taiex": 46043.6,
    "parts": {
     "momentum": 69,
     "volatility": 17,
     "breadth": 78,
-    "margin": 81,
+    "margin": 80,
     "foreign": 16,
     "pcr": 45,
-    "fx": 28
+    "fx": 27
    }
   },
   {
@@ -324,20 +299,20 @@
    "parts": {
     "momentum": 69,
     "volatility": 18,
-    "breadth": 87,
+    "breadth": 86,
     "margin": 82,
     "foreign": 8,
     "pcr": 33,
-    "fx": 26
+    "fx": 25
    }
   },
   {
    "date": "2026-06-26",
-   "tw": 45,
+   "tw": 44,
    "taiex": 44571.76,
    "parts": {
-    "momentum": 48,
-    "volatility": 10,
+    "momentum": 47,
+    "volatility": 11,
     "breadth": 60,
     "margin": 71,
     "foreign": 6,
@@ -356,7 +331,7 @@
     "margin": 34,
     "foreign": 5,
     "pcr": 2,
-    "fx": 21
+    "fx": 20
    }
   },
   {
@@ -364,10 +339,10 @@
    "tw": 33,
    "taiex": 46125.91,
    "parts": {
-    "momentum": 61,
+    "momentum": 60,
     "volatility": 11,
     "breadth": 52,
-    "margin": 52,
+    "margin": 53,
     "foreign": 5,
     "pcr": 59,
     "fx": 14
@@ -378,13 +353,13 @@
    "tw": 36,
    "taiex": 47018.99,
    "parts": {
-    "momentum": 71,
+    "momentum": 70,
     "volatility": 10,
-    "breadth": 60,
+    "breadth": 61,
     "margin": 45,
     "foreign": 6,
     "pcr": 80,
-    "fx": 24
+    "fx": 23
    }
   },
   {
@@ -392,7 +367,7 @@
    "tw": 41,
    "taiex": 46744.16,
    "parts": {
-    "momentum": 65,
+    "momentum": 64,
     "volatility": 11,
     "breadth": 60,
     "margin": 62,
@@ -409,7 +384,7 @@
     "momentum": 64,
     "volatility": 13,
     "breadth": 78,
-    "margin": 70,
+    "margin": 71,
     "foreign": 2,
     "pcr": 88,
     "fx": 23
@@ -422,11 +397,11 @@
    "parts": {
     "momentum": 54,
     "volatility": 14,
-    "breadth": 80,
+    "breadth": 79,
     "margin": 76,
     "foreign": 6,
     "pcr": 69,
-    "fx": 11
+    "fx": 10
    }
   },
   {
@@ -435,12 +410,12 @@
    "taiex": 45479.11,
    "parts": {
     "momentum": 40,
-    "volatility": 22,
+    "volatility": 23,
     "breadth": 70,
-    "margin": 74,
+    "margin": 73,
     "foreign": 7,
     "pcr": 9,
-    "fx": 11
+    "fx": 10
    }
   },
   {
@@ -448,10 +423,10 @@
    "tw": 38,
    "taiex": 45734.41,
    "parts": {
-    "momentum": 42,
+    "momentum": 41,
     "volatility": 25,
-    "breadth": 63,
-    "margin": 57,
+    "breadth": 64,
+    "margin": 58,
     "foreign": 8,
     "pcr": 0,
     "fx": 10
@@ -464,11 +439,11 @@
    "parts": {
     "momentum": 34,
     "volatility": 31,
-    "breadth": 64,
-    "margin": 81,
+    "breadth": 65,
+    "margin": 80,
     "foreign": 10,
     "pcr": 1,
-    "fx": 22
+    "fx": 21
    }
   },
   {
@@ -476,13 +451,13 @@
    "tw": 36,
    "taiex": 45380.52,
    "parts": {
-    "momentum": 33,
+    "momentum": 32,
     "volatility": 31,
     "breadth": 86,
     "margin": 79,
     "foreign": 10,
     "pcr": 0,
-    "fx": 10
+    "fx": 9
    }
   },
   {
@@ -490,7 +465,7 @@
    "tw": 34,
    "taiex": 44737.95,
    "parts": {
-    "momentum": 29,
+    "momentum": 28,
     "volatility": 32,
     "breadth": 44,
     "margin": 52,
@@ -504,13 +479,13 @@
    "tw": 32,
    "taiex": 45631.59,
    "parts": {
-    "momentum": 34,
+    "momentum": 33,
     "volatility": 36,
     "breadth": 56,
     "margin": 44,
     "foreign": 6,
     "pcr": 24,
-    "fx": 4
+    "fx": 3
    }
   },
   {
@@ -521,10 +496,10 @@
     "momentum": 32,
     "volatility": 36,
     "breadth": 52,
-    "margin": 46,
+    "margin": 47,
     "foreign": 2,
     "pcr": 22,
-    "fx": 4
+    "fx": 3
    }
   },
   {
@@ -535,7 +510,7 @@
     "momentum": 7,
     "volatility": 8,
     "breadth": 10,
-    "margin": 4,
+    "margin": 5,
     "foreign": 0,
     "pcr": 5,
     "fx": 6
@@ -593,7 +568,7 @@
     "breadth": 25,
     "margin": 1,
     "foreign": 4,
-    "pcr": 32,
+    "pcr": 31,
     "fx": 20
    }
   },
@@ -602,7 +577,7 @@
    "tw": 13,
    "taiex": 43654.84,
    "parts": {
-    "momentum": 10,
+    "momentum": 11,
     "volatility": 0,
     "breadth": 19,
     "margin": 0,
@@ -622,7 +597,7 @@
     "margin": 2,
     "foreign": 10,
     "pcr": 66,
-    "fx": 27
+    "fx": 26
    }
   },
   {
@@ -635,7 +610,7 @@
     "breadth": 18,
     "margin": 0,
     "foreign": 7,
-    "pcr": 35,
+    "pcr": 34,
     "fx": 19
    }
   },
@@ -650,7 +625,7 @@
     "margin": 0,
     "foreign": 5,
     "pcr": 28,
-    "fx": 18
+    "fx": 17
    }
   },
   {
@@ -664,12 +639,12 @@
     "margin": 0,
     "foreign": 2,
     "pcr": 18,
-    "fx": 20
+    "fx": 19
    }
   },
   {
    "date": "2026-07-31",
-   "tw": 7,
+   "tw": 6,
    "taiex": 43119.75,
    "parts": {
     "momentum": 6,
@@ -688,7 +663,7 @@
    "parts": {
     "momentum": 6,
     "volatility": 0,
-    "breadth": 37,
+    "breadth": 38,
     "margin": 1,
     "foreign": 13,
     "pcr": 15,
@@ -714,7 +689,7 @@
    "tw": 15,
    "taiex": 44611.6,
    "parts": {
-    "momentum": 17,
+    "momentum": 18,
     "volatility": 0,
     "breadth": 31,
     "margin": 2,
@@ -762,7 +737,7 @@
     "margin": 4,
     "foreign": 27,
     "pcr": 70,
-    "fx": 65
+    "fx": 64
    }
   },
   {
@@ -789,7 +764,7 @@
     "breadth": 98,
     "margin": 4,
     "foreign": 32,
-    "pcr": 73,
+    "pcr": 72,
     "fx": 72
    }
   },
@@ -814,7 +789,7 @@
    "parts": {
     "momentum": 22,
     "volatility": 5,
-    "breadth": 92,
+    "breadth": 91,
     "margin": 6,
     "foreign": 83,
     "pcr": 73,
@@ -886,7 +861,7 @@
     "volatility": 8,
     "breadth": 74,
     "margin": 8,
-    "foreign": 87,
+    "foreign": 86,
     "pcr": 91,
     "fx": 97
    }
@@ -935,12 +910,12 @@
   },
   {
    "date": "2026-08-27",
-   "tw": 56,
+   "tw": 57,
    "taiex": 45975.22,
    "parts": {
     "momentum": 18,
     "volatility": 35,
-    "breadth": 65,
+    "breadth": 66,
     "margin": 83,
     "foreign": 99,
     "pcr": 84,
@@ -1036,7 +1011,7 @@
    "tw": 59,
    "taiex": 47326.27,
    "parts": {
-    "momentum": 27,
+    "momentum": 28,
     "volatility": 74,
     "breadth": 64,
     "margin": 53,
@@ -1054,7 +1029,7 @@
     "volatility": 72,
     "breadth": 50,
     "margin": 51,
-    "foreign": 97,
+    "foreign": 96,
     "pcr": 38,
     "fx": 98
    }
@@ -1293,7 +1268,7 @@
    "tw": 60,
    "taiex": 49822.55,
    "parts": {
-    "momentum": 35,
+    "momentum": 36,
     "volatility": 78,
     "breadth": 36,
     "margin": 70,
@@ -1319,7 +1294,7 @@
    "tw": 55,
    "taiex": 49313.44,
    "parts": {
-    "momentum": 22,
+    "momentum": 23,
     "volatility": 83,
     "breadth": 58,
     "margin": 74,
@@ -1972,9 +1947,23 @@
     "fx": 48
    },
    "us": 24
+  },
+  {
+   "date": "2026-12-15",
+   "tw": 18,
+   "taiex": 36102.06,
+   "parts": {
+    "momentum": 1,
+    "volatility": 6,
+    "breadth": 8,
+    "foreign": 31,
+    "pcr": 15,
+    "fx": 51
+   },
+   "us": 24
   }
  ],
- "hash": "9b40975b679368a4",
- "updated_at": "2026-12-15T12:02:32+08:00",
- "updated_at_tw": "2026/12/15 12:02"
+ "hash": "3a827bcba96e2bc1",
+ "updated_at": "2026-12-15T18:58:36+08:00",
+ "updated_at_tw": "2026/12/15 18:58"
 }
