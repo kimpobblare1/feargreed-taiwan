@@ -1,7 +1,7 @@
 {
  "success": true,
  "tw": {
-  "score": 16,
+  "score": 18,
   "label": "極度恐懼",
   "previous_close": 18,
   "previous_1_week": 27,
@@ -48,11 +48,24 @@
     "n": 252
    },
    {
+    "key": "foreign",
+    "name": "外資動向",
+    "weight": 0.15,
+    "value": 32,
+    "raw": -3986.88,
+    "unit": "億元",
+    "desc": "外資近20個交易日累計買賣超。持續買超代表貪婪。",
+    "low": -16855.03,
+    "high": 4084.48,
+    "median": -1492.98,
+    "n": 252
+   },
+   {
     "key": "fx",
     "name": "新台幣匯率",
     "weight": 0.1,
     "value": 51,
-    "raw": 0.53,
+    "raw": 0.52,
     "unit": "%",
     "desc": "美元兌新台幣的20日變化。新台幣走弱（資金外流）代表恐懼。",
     "low": -2.29,
@@ -63,7 +76,6 @@
   ],
   "missing": [
    "融資餘額",
-   "外資動向",
    "選擇權多空比"
   ],
   "stale": false,
@@ -75,10 +87,10 @@
  },
  "us": {
   "score": 22,
-  "previous_close": 24,
-  "previous_1_week": 29,
-  "previous_1_month": 37,
-  "as_of": "2026-12-15",
+  "previous_close": 22,
+  "previous_1_week": 28,
+  "previous_1_month": 31,
+  "as_of": "2026-12-16",
   "url": "https://edition.cnn.com/markets/fear-and-greed",
   "stale": false,
   "label": "極度恐懼"
@@ -86,13 +98,13 @@
  "jp": {
   "score": 20,
   "previous_close": 22,
-  "as_of": "2026-12-15",
+  "as_of": "2026-12-16",
   "url": "https://feargreedjapan.com",
   "stale": false,
   "label": "極度恐懼"
  },
  "kr": {
-  "score": 50,
+  "score": 51,
   "previous_close": 40,
   "as_of": "2026-12-16",
   "url": "https://feargreed.co.kr",
@@ -1922,22 +1934,23 @@
     "pcr": 15,
     "fx": 58
    },
-   "us": 22
+   "us": 26
   },
   {
    "date": "2026-12-16",
-   "tw": 16,
+   "tw": 18,
    "taiex": 36866.52,
    "parts": {
     "momentum": 2,
     "volatility": 6,
     "breadth": 29,
-    "fx": 46
+    "foreign": 35,
+    "fx": 47
    },
    "us": 22
   }
  ],
- "hash": "357aac2e0e5b3a61",
- "updated_at": "2026-12-16T14:46:34+08:00",
- "updated_at_tw": "2026/12/16 14:46"
+ "hash": "a7fa45f70dc87d39",
+ "updated_at": "2026-12-16T17:57:23+08:00",
+ "updated_at_tw": "2026/12/16 17:57"
 }
