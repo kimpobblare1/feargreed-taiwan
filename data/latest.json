@@ -61,11 +61,24 @@
     "n": 252
    },
    {
+    "key": "pcr",
+    "name": "選擇權多空比",
+    "weight": 0.1,
+    "value": 16,
+    "raw": 95.54,
+    "unit": "%",
+    "desc": "台指選擇權賣權/買權成交量比（5日平均）。台股行情強勢時賣權成交量常隨之增加，比值越高越偏多。",
+    "low": 71.2,
+    "high": 122.81,
+    "median": 103.16,
+    "n": 238
+   },
+   {
     "key": "fx",
     "name": "新台幣匯率",
     "weight": 0.1,
     "value": 51,
-    "raw": 0.52,
+    "raw": 0.5,
     "unit": "%",
     "desc": "美元兌新台幣的20日變化。新台幣走弱（資金外流）代表恐懼。",
     "low": -2.29,
@@ -75,8 +88,7 @@
    }
   ],
   "missing": [
-   "融資餘額",
-   "選擇權多空比"
+   "融資餘額"
   ],
   "stale": false,
   "taiex": {
@@ -96,7 +108,7 @@
   "label": "極度恐懼"
  },
  "jp": {
-  "score": 20,
+  "score": 21,
   "previous_close": 22,
   "as_of": "2026-12-16",
   "url": "https://feargreedjapan.com",
@@ -104,7 +116,7 @@
   "label": "極度恐懼"
  },
  "kr": {
-  "score": 51,
+  "score": 50,
   "previous_close": 40,
   "as_of": "2026-12-16",
   "url": "https://feargreed.co.kr",
@@ -1945,12 +1957,13 @@
     "volatility": 6,
     "breadth": 29,
     "foreign": 35,
-    "fx": 47
+    "pcr": 18,
+    "fx": 48
    },
    "us": 22
   }
  ],
- "hash": "a7fa45f70dc87d39",
- "updated_at": "2026-12-16T17:57:23+08:00",
- "updated_at_tw": "2026/12/16 17:57"
+ "hash": "6015328a0da53774",
+ "updated_at": "2026-12-16T20:19:19+08:00",
+ "updated_at_tw": "2026/12/16 20:19"
 }
