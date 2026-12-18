@@ -1,7 +1,7 @@
 {
  "success": true,
  "tw": {
-  "score": 21,
+  "score": 22,
   "label": "極度恐懼",
   "previous_close": 18,
   "previous_1_week": 25,
@@ -48,11 +48,50 @@
     "n": 252
    },
    {
+    "key": "margin",
+    "name": "融資餘額",
+    "weight": 0.15,
+    "value": 17,
+    "raw": -3.05,
+    "unit": "%",
+    "desc": "上市融資餘額的20日變化率。散戶加碼槓桿代表貪婪。",
+    "low": -32.46,
+    "high": 23.35,
+    "median": 7.46,
+    "n": 252
+   },
+   {
+    "key": "foreign",
+    "name": "外資動向",
+    "weight": 0.15,
+    "value": 36,
+    "raw": -3537.16,
+    "unit": "億元",
+    "desc": "外資近20個交易日累計買賣超。持續買超代表貪婪。",
+    "low": -16855.03,
+    "high": 4084.48,
+    "median": -1492.98,
+    "n": 252
+   },
+   {
+    "key": "pcr",
+    "name": "選擇權多空比",
+    "weight": 0.1,
+    "value": 25,
+    "raw": 99.09,
+    "unit": "%",
+    "desc": "台指選擇權賣權/買權成交量比（5日平均）。台股行情強勢時賣權成交量常隨之增加，比值越高越偏多。",
+    "low": 71.2,
+    "high": 122.81,
+    "median": 103.06,
+    "n": 238
+   },
+   {
     "key": "fx",
     "name": "新台幣匯率",
     "weight": 0.1,
-    "value": 50,
-    "raw": 0.32,
+    "value": 52,
+    "raw": 0.19,
     "unit": "%",
     "desc": "美元兌新台幣的20日變化。新台幣走弱（資金外流）代表恐懼。",
     "low": -2.29,
@@ -61,11 +100,7 @@
     "n": 252
    }
   ],
-  "missing": [
-   "融資餘額",
-   "外資動向",
-   "選擇權多空比"
-  ],
+  "missing": [],
   "stale": false,
   "taiex": {
    "close": 38437.38,
@@ -74,11 +109,11 @@
   }
  },
  "us": {
-  "score": 32,
-  "previous_close": 23,
-  "previous_1_week": 24,
-  "previous_1_month": 26,
-  "as_of": "2026-12-17",
+  "score": 31,
+  "previous_close": 32,
+  "previous_1_week": 28,
+  "previous_1_month": 30,
+  "as_of": "2026-12-18",
   "url": "https://edition.cnn.com/markets/fear-and-greed",
   "stale": false,
   "label": "恐懼"
@@ -92,9 +127,9 @@
   "label": "恐懼"
  },
  "kr": {
-  "score": 65,
-  "previous_close": 49,
-  "as_of": "2026-12-17",
+  "score": 56,
+  "previous_close": 65,
+  "as_of": "2026-12-18",
   "url": "https://feargreed.co.kr",
   "stale": false,
   "label": "貪婪"
@@ -1920,22 +1955,25 @@
     "pcr": 26,
     "fx": 51
    },
-   "us": 32
+   "us": 31
   },
   {
    "date": "2026-12-18",
-   "tw": 21,
+   "tw": 22,
    "taiex": 38437.38,
    "parts": {
     "momentum": 5,
     "volatility": 7,
     "breadth": 47,
-    "fx": 55
+    "margin": 24,
+    "foreign": 38,
+    "pcr": 32,
+    "fx": 61
    },
-   "us": 32
+   "us": 31
   }
  ],
- "hash": "c98f66c5e07778d4",
- "updated_at": "2026-12-18T14:30:55+08:00",
- "updated_at_tw": "2026/12/18 14:30"
+ "hash": "5e22da5688ca38c9",
+ "updated_at": "2026-12-18T22:23:39+08:00",
+ "updated_at_tw": "2026/12/18 22:23"
 }
