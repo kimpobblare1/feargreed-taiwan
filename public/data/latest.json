@@ -1,7 +1,7 @@
 {
  "success": true,
  "tw": {
-  "score": 28,
+  "score": 27,
   "label": "恐懼",
   "previous_close": 22,
   "previous_1_week": 21,
@@ -90,8 +90,8 @@
     "key": "fx",
     "name": "新台幣匯率",
     "weight": 0.1,
-    "value": 57,
-    "raw": 0.18,
+    "value": 53,
+    "raw": 0.45,
     "unit": "%",
     "desc": "美元兌新台幣的20日變化。新台幣走弱（資金外流）代表恐懼。",
     "low": -2.29,
@@ -109,7 +109,7 @@
   }
  },
  "us": {
-  "score": 44,
+  "score": 40,
   "previous_close": 39,
   "previous_1_week": 26,
   "previous_1_month": 19,
@@ -119,12 +119,12 @@
   "label": "恐懼"
  },
  "jp": {
-  "score": 39,
-  "previous_close": 29,
-  "as_of": "2026-12-21",
+  "score": 45,
+  "previous_close": 38,
+  "as_of": "2026-12-22",
   "url": "https://feargreedjapan.com",
   "stale": false,
-  "label": "恐懼"
+  "label": "中性"
  },
  "kr": {
   "score": 76,
@@ -1519,8 +1519,7 @@
     "foreign": 0,
     "pcr": 0,
     "fx": 1
-   },
-   "us": 32
+   }
   },
   {
    "date": "2026-11-10",
@@ -1865,7 +1864,7 @@
     "pcr": 8,
     "fx": 51
    },
-   "us": 24
+   "us": 25
   },
   {
    "date": "2026-12-11",
@@ -1959,7 +1958,7 @@
   },
   {
    "date": "2026-12-21",
-   "tw": 28,
+   "tw": 27,
    "taiex": 39520.69,
    "parts": {
     "momentum": 10,
@@ -1968,12 +1967,12 @@
     "margin": 24,
     "foreign": 41,
     "pcr": 15,
-    "fx": 62
+    "fx": 49
    },
-   "us": 44
+   "us": 40
   }
  ],
- "hash": "233ec19dcba1c804",
- "updated_at": "2026-12-22T05:49:44+08:00",
- "updated_at_tw": "2026/12/22 05:49"
+ "hash": "2b0e44ab76c6f64f",
+ "updated_at": "2026-12-22T11:28:31+08:00",
+ "updated_at_tw": "2026/12/22 11:28"
 }
