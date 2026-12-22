@@ -30,7 +30,7 @@
 |---|---|---|---|
 | 台股解析 | 三大法人是什麼？外資、投信、自營商買賣超怎麼看 | TWSE 3대 법인 통계 | 완료 (learn_three-institutional-investors.py) |
 | 台股解析 | 台指選擇權賣買權比（Put/Call Ratio）怎麼看？恐貪雷達為什麼用它 | TAIFEX | 완료 (learn_taiex-options-put-call-ratio.py, 2026-12-18) |
-| 台股解析 | 台股漲跌幅10%、注意股與處置股是什麼 | TWSE 공고 | 대기 |
+| 台股解析 | 台股漲跌幅10%、注意股與處置股是什麼 | TWSE 공고 | 완료 (learn_attention-disposition-stocks.py, 2026-12-22) |
 | 台股解析 | 除權息怎麼算？參加除權息前要知道的事 | TWSE | 대기 |
 | 台股解析 | 現股當沖是什麼？當沖證交稅減半與風險 | TWSE, 財政部 | 대기 |
 | 台股解析 | 融資與融券、借券有什麼不同？ | TWSE, TPEx | 대기 |
