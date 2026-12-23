@@ -21,6 +21,15 @@
   - 일보는 `TW_SCORE, US_SCORE` 필수, `JP_SCORE, KR_SCORE` 권장. 台股解析은 `SOURCES=[(기관, 자료명, URL)]` 필수, `DATE_ID`=슬러그.
   - 이미 공개된 글을 고치면 `UPDATED_ISO`를 추가해요.
 - 최소 분량(공백 제외): 일보 1,200자 / 洞察·解析 2,500자. 洞察은 차트(`<svg`)+표, 解析은 표 필수. 실제 목표는 일보 2,500~4,000자, 洞察·解析 3,500자 이상.
+  - **분량은 항상 확인**(사용자 요청 2026-12-23): 빌드 검사에서 `checks.char_count`로 공백 제외 글자 수를 재고, 목표(일보 2,500자↑, 洞察·解析 3,500자↑)에 못 미치면 우리 계산·해설·FAQ를 보강해서 다시 검사한 뒤 push해요. 숫자 나열이나 같은 말 반복으로 채우지 않아요.
+
+## 1-1. 가독성과 그래프 (사용자 요청 2026-12-23 — 모든 글에 적용: 일보·解析·洞察·週報)
+- **모든 글에 그래프(`line_chart`/`bar_chart`)를 넣어요.** 개수는 글 길이와 내용에 맞게 판단해요(기준: 일보 1~2개, 解析·洞察 2~4개, 週報·月報 3개 이상). 그래프가 없으면 push하지 않아요.
+- 그래프는 독자가 「한눈에」 이해하도록: 표를 그대로 다시 그리지 말고 **글의 핵심 주장 하나를 보여 주는** 그래프로. 제목에 무엇을 보여 주는지 쓰고(예: 「外資20日累計買賣超：連續第三週賣超」), `source=`에 출처·계산 방법을 적어요. 계열은 2~3개 이하로.
+- 그래프 바로 아래에 1~3문장으로 「이 그래프에서 볼 것」을 설명해요.
+- 데이터는 `data/` 캐시(`series()`, `cache()`) 또는 확인된 공식 숫자·우리 계산값만 써요(시나리오는 「假設」라고 표시).
+- 가독성 규칙: 문단은 3~4문장 이하, 소제목(h2)마다 핵심 한 줄을 굵게(`<b>`), 긴 설명은 목록·표로 나누고, 어려운 용어는 처음 나올 때 쉬운 말로 풀어요. 글 앞부분에 keypoints와 toc를 둬요.
+- 빌드 검사에서 `<svg` 개수도 같이 확인해요.
 
 ## 2. 글쓰기 원칙 (애드센스용 핵심)
 1. **공식 자료 먼저**: 증권거래소(TWSE), 선물거래소(TAIFEX), 公開資訊觀測站(MOPS), 금융감독위원회(FSC), 중앙은행(CBC), 미국 BLS·Fed. 숫자는 `data/` 캐시와 공식 발표 기준.
@@ -74,7 +83,7 @@ cd <repo> && git pull --rebase -q                       # 봇 커밋이 하루 4
 # 1) 글 파일 작성
 # 2) 임시 폴더에서 빌드 검사 (public을 저장소에 남기지 않기 위해)
 rm -rf /tmp/b && cp -r . /tmp/b && cd /tmp/b && python3 tools/build_site.py   # 실패하면 push 금지, 고친 뒤 다시
-python3 -c "import sys;sys.path.insert(0,'tools');import checks;s=open('public/blog/YYYYMMDD.html',encoding='utf-8').read();print(checks.char_count(s[s.index('<article'):s.index('</article>')]))"
+python3 -c "import sys;sys.path.insert(0,'tools');import checks;s=open('public/blog/YYYYMMDD.html',encoding='utf-8').read();a=s[s.index('<article'):s.index('</article>')];print('글자수',checks.char_count(a),'그래프',a.count('<svg'),'표',a.count('<table'))"
 # 3) 커밋 & push (content/ 또는 docs/ 파일만 add)
 cd <repo> && git add content/... docs/... && git commit -m "post: MM/DD 日報 ..." -m "<세션이 알려주는 attribution 줄>"
 git pull --rebase -q && git -c push.negotiate=true push origin main
