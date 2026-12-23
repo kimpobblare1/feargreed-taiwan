@@ -48,6 +48,19 @@
     "n": 252
    },
    {
+    "key": "margin",
+    "name": "融資餘額",
+    "weight": 0.15,
+    "value": 22,
+    "raw": -3.2,
+    "unit": "%",
+    "desc": "上市融資餘額的20日變化率。散戶加碼槓桿代表貪婪。",
+    "low": -32.46,
+    "high": 23.35,
+    "median": 7.46,
+    "n": 252
+   },
+   {
     "key": "foreign",
     "name": "外資動向",
     "weight": 0.15,
@@ -77,8 +90,8 @@
     "key": "fx",
     "name": "新台幣匯率",
     "weight": 0.1,
-    "value": 46,
-    "raw": 0.55,
+    "value": 48,
+    "raw": 0.42,
     "unit": "%",
     "desc": "美元兌新台幣的20日變化。新台幣走弱（資金外流）代表恐懼。",
     "low": -2.29,
@@ -87,9 +100,7 @@
     "n": 252
    }
   ],
-  "missing": [
-   "融資餘額"
-  ],
+  "missing": [],
   "stale": false,
   "taiex": {
    "close": 37271.13,
@@ -98,14 +109,14 @@
   }
  },
  "us": {
-  "score": 44,
+  "score": 50,
   "previous_close": 44,
   "previous_1_week": 28,
   "previous_1_month": 15,
   "as_of": "2026-12-23",
   "url": "https://edition.cnn.com/markets/fear-and-greed",
   "stale": false,
-  "label": "恐懼"
+  "label": "中性"
  },
  "jp": {
   "score": 43,
@@ -1955,14 +1966,15 @@
     "momentum": 3,
     "volatility": 14,
     "breadth": 76,
+    "margin": 24,
     "foreign": 53,
     "pcr": 6,
-    "fx": 44
+    "fx": 49
    },
-   "us": 44
+   "us": 50
   }
  ],
- "hash": "662bdf75693cdb85",
- "updated_at": "2026-12-23T15:11:00+08:00",
- "updated_at_tw": "2026/12/23 15:11"
+ "hash": "1ceb738ec05fe8b7",
+ "updated_at": "2026-12-23T23:11:55+08:00",
+ "updated_at_tw": "2026/12/23 23:11"
 }
