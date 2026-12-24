@@ -48,6 +48,19 @@
     "n": 252
    },
    {
+    "key": "margin",
+    "name": "融資餘額",
+    "weight": 0.15,
+    "value": 22,
+    "raw": -3.24,
+    "unit": "%",
+    "desc": "上市融資餘額的20日變化率。散戶加碼槓桿代表貪婪。",
+    "low": -32.46,
+    "high": 23.35,
+    "median": 7.46,
+    "n": 252
+   },
+   {
     "key": "foreign",
     "name": "外資動向",
     "weight": 0.15,
@@ -77,8 +90,8 @@
     "key": "fx",
     "name": "新台幣匯率",
     "weight": 0.1,
-    "value": 57,
-    "raw": -0.43,
+    "value": 59,
+    "raw": -0.67,
     "unit": "%",
     "desc": "美元兌新台幣的20日變化。新台幣走弱（資金外流）代表恐懼。",
     "low": -2.29,
@@ -87,9 +100,7 @@
     "n": 252
    }
   ],
-  "missing": [
-   "融資餘額"
-  ],
+  "missing": [],
   "stale": false,
   "taiex": {
    "close": 38040.02,
@@ -98,7 +109,7 @@
   }
  },
  "us": {
-  "score": 49,
+  "score": 53,
   "previous_close": 49,
   "previous_1_week": 37,
   "previous_1_month": 11,
@@ -1944,7 +1955,7 @@
     "pcr": 6,
     "fx": 47
    },
-   "us": 49
+   "us": 53
   },
   {
    "date": "2026-12-24",
@@ -1954,14 +1965,15 @@
     "momentum": 5,
     "volatility": 15,
     "breadth": 62,
+    "margin": 24,
     "foreign": 66,
     "pcr": 13,
-    "fx": 78
+    "fx": 83
    },
-   "us": 49
+   "us": 53
   }
  ],
- "hash": "c5f8411a431276e9",
- "updated_at": "2026-12-24T15:21:51+08:00",
- "updated_at_tw": "2026/12/24 15:21"
+ "hash": "2bc3d59413bb97b9",
+ "updated_at": "2026-12-24T23:06:42+08:00",
+ "updated_at_tw": "2026/12/24 23:06"
 }
