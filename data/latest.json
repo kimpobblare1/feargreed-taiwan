@@ -1,7 +1,7 @@
 {
  "success": true,
  "tw": {
-  "score": 33,
+  "score": 32,
   "label": "恐懼",
   "previous_close": 32,
   "previous_1_week": 18,
@@ -90,8 +90,8 @@
     "key": "fx",
     "name": "新台幣匯率",
     "weight": 0.1,
-    "value": 59,
-    "raw": -0.67,
+    "value": 58,
+    "raw": -0.6,
     "unit": "%",
     "desc": "美元兌新台幣的20日變化。新台幣走弱（資金外流）代表恐懼。",
     "low": -2.29,
@@ -1959,7 +1959,7 @@
   },
   {
    "date": "2026-12-24",
-   "tw": 33,
+   "tw": 32,
    "taiex": 38040.02,
    "parts": {
     "momentum": 5,
@@ -1968,12 +1968,12 @@
     "margin": 24,
     "foreign": 66,
     "pcr": 13,
-    "fx": 83
+    "fx": 82
    },
    "us": 53
   }
  ],
- "hash": "2bc3d59413bb97b9",
- "updated_at": "2026-12-24T23:06:42+08:00",
- "updated_at_tw": "2026/12/24 23:06"
+ "hash": "01539261bf4265a8",
+ "updated_at": "2026-12-25T03:39:07+08:00",
+ "updated_at_tw": "2026/12/25 03:39"
 }
