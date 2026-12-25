@@ -390,7 +390,11 @@ def main(argv=None):
             raw = sis[key].get("_raw") or {}
             khist = [h for h in (raw.get("history") or []) if isinstance(h, dict) and h.get("date") and h.get("kr") is not None]
             market_open = bool((raw.get("indices") or {}).get("marketOpen"))
-            if after_close and not market_open:
+            # 한국 API가 '업데이트 지연(stale)'이면 직전 정상 값이라 오늘 마감 값으로 쓰지 않아요
+            kr_stale = bool((raw.get("kr") or {}).get("stale"))
+            if kr_stale:
+                log("  ⚠ kr API가 업데이트 지연(stale) 상태 → 오늘 마감 값으로 쓰지 않고 마지막 마감 기록 사용")
+            if after_close and not market_open and not kr_stale:
                 sis[key]["as_of"] = kst.date().isoformat()
             elif khist and not (prev_kr and (prev_kr.get("as_of") or "") > khist[-1]["date"]):
                 last = khist[-1]
