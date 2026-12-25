@@ -119,17 +119,17 @@
   "label": "中性"
  },
  "jp": {
-  "score": 51,
+  "score": 50,
   "previous_close": 51,
-  "as_of": "2026-12-24",
+  "as_of": "2026-12-25",
   "url": "https://feargreedjapan.com",
   "stale": false,
   "label": "中性"
  },
  "kr": {
-  "score": 62,
-  "previous_close": 61,
-  "as_of": "2026-12-24",
+  "score": 63,
+  "previous_close": 62,
+  "as_of": "2026-12-25",
   "url": "https://feargreed.co.kr",
   "stale": false,
   "label": "貪婪"
@@ -1519,8 +1519,7 @@
     "foreign": 2,
     "pcr": 16,
     "fx": 5
-   },
-   "us": 40
+   }
   },
   {
    "date": "2026-11-13",
@@ -1973,7 +1972,7 @@
    "us": 54
   }
  ],
- "hash": "ac02513bdf1f338e",
- "updated_at": "2026-12-25T10:44:27+08:00",
- "updated_at_tw": "2026/12/25 10:44"
+ "hash": "2ae3c1bd7739ddda",
+ "updated_at": "2026-12-25T15:38:10+08:00",
+ "updated_at_tw": "2026/12/25 15:38"
 }
