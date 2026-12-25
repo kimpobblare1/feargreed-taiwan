@@ -33,7 +33,7 @@
 | 台股解析 | 台股漲跌幅10%、注意股與處置股是什麼 | TWSE 공고 | 완료 (learn_attention-disposition-stocks.py, 2026-12-22) |
 | 台股解析 | 除權息怎麼算？參加除權息前要知道的事 | TWSE | 완료 (learn_ex-dividend-ex-rights-taiwan.py, 2026-12-23) |
 | 台股解析 | 現股當沖是什麼？當沖證交稅減半與風險 | TWSE, 財政部 | 완료 (learn_day-trading-tax-taiwan.py, 2026-12-24) |
-| 台股解析 | 融資與融券、借券有什麼不同？ | TWSE, TPEx | 대기 |
+| 台股解析 | 融資與融券、借券有什麼不同？ | TWSE, TPEx | 완료 (learn_margin-short-sbl-difference.py, 2026-12-25) |
 | 台股解析 | ETF折溢價是什麼？買ETF前要看的數字 | TWSE ETF 정보 | 대기 |
 | 台股解析 | 台股交易時間全整理：盤中零股、盤後交易、夜盤 | TWSE, TAIFEX | 대기 |
 | 台股解析 | 新台幣匯率怎麼影響台股？外資進出與匯率的關係 | CBC, 우리 캐시 | 대기 |
