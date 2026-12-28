@@ -1,7 +1,7 @@
 {
  "success": true,
  "tw": {
-  "score": 35,
+  "score": 34,
   "label": "恐懼",
   "previous_close": 32,
   "previous_1_week": 22,
@@ -48,6 +48,19 @@
     "n": 252
    },
    {
+    "key": "margin",
+    "name": "融資餘額",
+    "weight": 0.15,
+    "value": 25,
+    "raw": -2.89,
+    "unit": "%",
+    "desc": "上市融資餘額的20日變化率。散戶加碼槓桿代表貪婪。",
+    "low": -32.46,
+    "high": 23.35,
+    "median": 7.46,
+    "n": 252
+   },
+   {
     "key": "foreign",
     "name": "外資動向",
     "weight": 0.15,
@@ -78,18 +91,16 @@
     "name": "新台幣匯率",
     "weight": 0.1,
     "value": 58,
-    "raw": 0.37,
+    "raw": 0.42,
     "unit": "%",
     "desc": "美元兌新台幣的20日變化。新台幣走弱（資金外流）代表恐懼。",
     "low": -2.29,
     "high": 4.19,
-    "median": 0.4,
+    "median": 0.42,
     "n": 252
    }
   ],
-  "missing": [
-   "融資餘額"
-  ],
+  "missing": [],
   "stale": false,
   "taiex": {
    "close": 37870.34,
@@ -98,17 +109,17 @@
   }
  },
  "us": {
-  "score": 54,
-  "previous_close": 49,
-  "previous_1_week": 37,
-  "previous_1_month": 11,
-  "as_of": "2026-12-24",
+  "score": 51,
+  "previous_close": 54,
+  "previous_1_week": 43,
+  "previous_1_month": 29,
+  "as_of": "2026-12-28",
   "url": "https://edition.cnn.com/markets/fear-and-greed",
   "stale": false,
   "label": "中性"
  },
  "jp": {
-  "score": 48,
+  "score": 49,
   "previous_close": 50,
   "as_of": "2026-12-28",
   "url": "https://feargreedjapan.com",
@@ -1943,24 +1954,25 @@
     "pcr": 13,
     "fx": 77
    },
-   "us": 54
+   "us": 52
   },
   {
    "date": "2026-12-28",
-   "tw": 35,
+   "tw": 34,
    "taiex": 37870.34,
    "parts": {
     "momentum": 5,
     "volatility": 16,
     "breadth": 79,
+    "margin": 26,
     "foreign": 70,
     "pcr": 11,
-    "fx": 50
+    "fx": 49
    },
-   "us": 54
+   "us": 51
   }
  ],
- "hash": "d0ef9cdbf0dcfed2",
- "updated_at": "2026-12-28T16:00:07+08:00",
- "updated_at_tw": "2026/12/28 16:00"
+ "hash": "8b367c6664bd6095",
+ "updated_at": "2026-12-29T02:10:28+08:00",
+ "updated_at_tw": "2026/12/29 02:10"
 }
