@@ -110,10 +110,10 @@
  },
  "us": {
   "score": 41,
-  "previous_close": 44,
+  "previous_close": 41,
   "previous_1_week": 52,
-  "previous_1_month": 30,
-  "as_of": "2026-12-31",
+  "previous_1_month": 32,
+  "as_of": "2027-01-01",
   "url": "https://edition.cnn.com/markets/fear-and-greed",
   "stale": false,
   "label": "恐懼"
@@ -127,9 +127,9 @@
   "label": "中性"
  },
  "kr": {
-  "score": 56,
+  "score": 55,
   "previous_close": 63,
-  "as_of": "2026-12-31",
+  "as_of": "2027-01-01",
   "url": "https://feargreed.co.kr",
   "stale": false,
   "label": "貪婪"
@@ -1973,7 +1973,7 @@
    "us": 47
   }
  ],
- "hash": "398fd41d53093327",
- "updated_at": "2027-01-01T11:06:31+08:00",
- "updated_at_tw": "2027/01/01 11:06"
+ "hash": "fbe70a8c1f5ec1f4",
+ "updated_at": "2027-01-01T16:09:08+08:00",
+ "updated_at_tw": "2027/01/01 16:09"
 }
