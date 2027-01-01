@@ -38,4 +38,4 @@
 | 台股解析 | ETF折溢價是什麼？買ETF前要看的數字 | TWSE ETF 정보 | 완료 (learn_etf-premium-discount.py, 2026-12-28) |
 | 台股解析 | 台股交易時間全整理：盤中零股、盤後交易、夜盤 | TWSE, TAIFEX | 완료 (learn_taiwan-stock-trading-hours.py, 2026-12-29) |
 | 台股解析 | 新台幣匯率怎麼影響台股？外資進出與匯率的關係 | CBC, 우리 캐시 | 완료 (learn_twd-exchange-rate-taiwan-stocks.py, 2026-12-30) |
-| 雷達洞察 | 七項指標拆解：哪一項最能提前反映台股轉折？ (백테스트 확장) | 우리 데이터 | 대기 |
+| 雷達洞察 | 七項指標拆解：哪一項最能提前反映台股轉折？ (백테스트 확장) | 우리 데이터 | 완료 (insight_20270101-seven-indicators-lead-test.py, 2027-01-01) |
